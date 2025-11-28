@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portafolio — Cristian Carvajal Araya</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+<main class="site">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/logo-placeholder.png" alt="logo">
+      <h1>Cristian Carvajal Araya, Artista Freelance</h1>
+    </div>
+
+    <nav class="main-nav">
+      <a href="sobre-mi.html">SOBRE MÍ</a>
+      <a href="index.html">INICIO</a>
+      <a href="contacto.html">CONTACTO</a>
+      <a href="curriculum.html">CURRÍCULUM</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <section class="card">
+    <h2>Proyectos</h2>
+
+    <h3>Ilustración</h3>
+
+       <!-- Galería de Publicaciones -->
+        <main style="flex-grow: 1; padding: 1rem;">
+            <div class="galeria">
+                <div>
+                    <img src="assets/Moxy vs Alien X.png" alt="Moxy vs Alien X" class="miniatura" onclick="abrirModal(this.src)">
+                    <div class="titulo-imagen">Moxy vs Alien X</div>
+                </div>
+
+                <div>
+                    <img src="assets/Ratatin.png" alt="Ratatin" class="miniatura" onclick="abrirModal(this.src)">
+                    <div class="titulo-imagen">Ratatin</div>
+                </div>
+
+                <div>
+                  <img src="assets/Dan, Dann n Danny.png" alt="Dan, Dann n Danny" class="miniatura" onclick="abrirModal(this.src)">
+                  <div class="titulo-imagen">Dan, Dann n Danny</div>
+              </div>
+
+              <div>
+                <img src="assets/hhgregg origins.png" alt="Dan, Dann n Danny" class="miniatura" onclick="abrirModal(this.src)">
+                <div class="titulo-imagen">Hhgregg Origins</div>
+            </div>
+
+            <div>
+              <img src="assets/Pomni Pizza Tower.jpg" alt="Pomni Pizza Tower" class="miniatura" onclick="abrirModal(this.src)">
+              <div class="titulo-imagen">Pomni in Pizza Tower</div>
+          </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <h3 class="footer-title cold">Redes Sociales</h3>
+
+    <div class="footer-social">
+      <a href="https://www.instagram.com/cris10c4/" class="insta">🔗 Instagram</a>
+      <a href="https://vimeo.com/es/" class="yt">🔗 Vimeo</a>
+      <a href="https://wa.me/qr/4HGE7CM52VBYA1" class="tt">🔗 Whatsapp</a>
+    </div>
+
+    <p class="footer-copy">© 2025 Cristian Carvajal Araya y ChatGPT— Todos los derechos reservados</p>
+    <a href="#" class="footer-link">Políticas de Privacidad</a>
+    <a href="#" class="footer-link">Términos y Condiciones</a>
+  </footer>
+
+</main>
+
+<!-- Modal para mostrar imágenes -->
+<div id="visor" class="visor">
+  <span id="cerrarVisor" class="cerrar">&times;</span>
+  <img id="imagenGrande" class="imagen-grande">
+</div>
+
+<script>
+  const visor = document.getElementById("visor");
+  const imagenGrande = document.getElementById("imagenGrande");
+  const cerrarVisor = document.getElementById("cerrarVisor");
+
+  document.querySelectorAll(".miniatura").forEach(img => {
+    img.addEventListener("click", () => {
+      imagenGrande.src = img.src;
+      visor.style.display = "flex";
+    });
+  });
+
+  cerrarVisor.addEventListener("click", () => {
+    visor.style.display = "none";
+  });
+
+  visor.addEventListener("click", (e) => {
+    if (e.target === visor) visor.style.display = "none";
+  });
+</script>
+
+
+</body>
+</html>
